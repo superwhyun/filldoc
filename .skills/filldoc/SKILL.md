@@ -205,6 +205,7 @@ OPENAI_API_KEY=sk-... filldoc-analyze-doc \
 # 1단계: 템플릿에 어떤 placeholder가 있는지 확인 (AI 키 불필요)
 filldoc-extract-doc --template <REPO_ROOT>/.skills/filldoc/templates/template-basic.docx
 # -> { "placeholders": [{ "key": "title", "description": "...", "isLoop": true, "fields": [...] }, ...] }
+#    루프 안 칸의 {{칸:지침}}은 "fieldDescriptions": { "칸": "지침" }로 온다. description과 함께 각 칸의 작성 지침으로 따른다.
 
 # 2단계: 에이전트가 스스로 값을 채워서 렌더링 (AI 키 불필요)
 filldoc-render-doc \
